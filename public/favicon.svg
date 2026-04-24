@@ -1,0 +1,13 @@
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="parkirwokFaviconGradient" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6" />
+      <stop offset="1" stop-color="#14B8A6" />
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="25" height="25" rx="7.5" fill="url(#parkirwokFaviconGradient)" />
+  <path
+    d="M10.5 7.75H15.1C17.58 7.75 19.25 9.36 19.25 11.67C19.25 13.97 17.58 15.58 15.1 15.58H12.56V20.25H10.5V7.75ZM12.56 9.68V13.65H14.85C16.29 13.65 17.15 12.96 17.15 11.67C17.15 10.37 16.29 9.68 14.85 9.68H12.56Z"
+    fill="white"
+  />
+</svg>

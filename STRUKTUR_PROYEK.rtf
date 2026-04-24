@@ -1,0 +1,615 @@
+{\rtf1\ansi\ansicpg1252\deff0
+{\fonttbl{\f0 Calibri;}{\f1 Consolas;}}
+\viewkind4\uc1\pard\sa180\sl276\slmult1\f0\fs22
+\pard\sa220\b\fs32 Dokumentasi Struktur Proyek\b0\fs22\par
+\pard\sa120\par
+\pard\sa200\b\fs28 Ringkasan\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Project ini adalah aplikasi frontend React + TypeScript + Vite untuk sistem parkir. Di dalamnya ada modul:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab autentikasi user\par
+\pard\li720\fi-360\sa120 \bullet\tab dashboard\par
+\pard\li720\fi-360\sa120 \bullet\tab master data parkir seperti zona, gate, fee, user, transaksi, audit log\par
+\pard\li720\fi-360\sa120 \bullet\tab kiosk flow seperti setup, dashboard, entry, dan exit\par
+\pard\li720\fi-360\sa120 \bullet\tab komponen UI reusable\par
+\pard\li720\fi-360\sa120 \bullet\tab integrasi API berbasis axios\par
+\pard\sa120\par
+\pard\sa120 Dokumen ini fokus menjelaskan fungsi folder, fungsi file penting, dan alur kode utama supaya lebih gampang dipresentasikan, di-maintain, atau di-onboard ke developer lain.\par
+\pard\sa120\par
+\pard\sa200\b\fs28 Struktur Root\b0\fs22\par
+\pard\sa120\par
+\pard\li720\sa120\f1\fs18 ukk/\par
+\pard\li720\sa120\f1\fs18 |-- public/\par
+\pard\li720\sa120\f1\fs18 |-- src/\par
+\pard\li720\sa120\f1\fs18 |-- dist/\par
+\pard\li720\sa120\f1\fs18 |-- nginx/\par
+\pard\li720\sa120\f1\fs18 |-- node_modules/\par
+\pard\li720\sa120\f1\fs18 |-- .env\par
+\pard\li720\sa120\f1\fs18 |-- .eslintrc.cjs\par
+\pard\li720\sa120\f1\fs18 |-- eslint.config.js\par
+\pard\li720\sa120\f1\fs18 |-- package.json\par
+\pard\li720\sa120\f1\fs18 |-- tsconfig.json\par
+\pard\li720\sa120\f1\fs18 |-- vite.config.ts\par
+\pard\li720\sa120\f1\fs18 |-- docker-compose.yaml\par
+\pard\li720\sa120\f1\fs18 |-- dockerfile\par
+\pard\li720\sa120\f1\fs18 |-- index.html\par
+\pard\li720\sa120\f1\fs18 |-- README.md\par
+\pard\li720\sa120\f1\fs18 |-- API_ENDPOINTS.md\par
+\pard\li720\sa120\f1\fs18 `-- STRUKTUR_PROYEK.md\par
+\pard\sa120\par
+\pard\sa200\b\fs28 Penjelasan Folder dan File Root\b0\fs22\par
+\pard\sa120\par
+\pard\sa180\b\fs24 src/\b0\fs22\par
+\pard\sa120 Folder utama source code aplikasi. Semua logic React, route, context, API helper, type, styling, dan halaman ada di sini.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 public/\b0\fs22\par
+\pard\sa120 Asset statis yang langsung diserve oleh Vite, misalnya favicon.svg.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 dist/\b0\fs22\par
+\pard\sa120 Hasil build production. Folder ini biasanya generated otomatis saat menjalankan npm run build.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 nginx/\b0\fs22\par
+\pard\sa120 Konfigurasi Nginx untuk deployment, misalnya file default.conf.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 node_modules/\b0\fs22\par
+\pard\sa120 Dependency hasil install npm.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 .env\b0\fs22\par
+\pard\sa120 Tempat environment variable, termasuk base URL API. Dari isi kode, aplikasi memakai VITE_API_BASE_URL.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 .eslintrc.cjs dan eslint.config.js\b0\fs22\par
+\pard\sa120 Konfigurasi linting. Repo ini punya file ESLint lama dan format config baru.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 package.json\b0\fs22\par
+\pard\sa120 Berisi metadata project, dependency, dan script utama:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab npm run dev untuk development\par
+\pard\li720\fi-360\sa120 \bullet\tab npm run build untuk build production\par
+\pard\li720\fi-360\sa120 \bullet\tab npm run lint untuk cek lint\par
+\pard\li720\fi-360\sa120 \bullet\tab npm run preview untuk preview hasil build\par
+\pard\sa120\par
+\pard\sa180\b\fs24 vite.config.ts\b0\fs22\par
+\pard\sa120 Konfigurasi Vite sebagai bundler.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 tsconfig.json dan tsconfig.node.json\b0\fs22\par
+\pard\sa120 Konfigurasi TypeScript untuk app dan tool Node.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 index.html\b0\fs22\par
+\pard\sa120 Template HTML utama tempat React mount ke elemen root.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 dockerfile dan docker-compose.yaml\b0\fs22\par
+\pard\sa120 Digunakan untuk containerization dan deployment lokal/server.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 API_ENDPOINTS.md\b0\fs22\par
+\pard\sa120 Dokumentasi endpoint backend yang dipakai aplikasi.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 README.md\b0\fs22\par
+\pard\sa120 Saat ini masih berisi template lama dan belum merepresentasikan struktur project sekarang.\par
+\pard\sa120\par
+\pard\sa200\b\fs28 Struktur src\b0\fs22\par
+\pard\sa120\par
+\pard\li720\sa120\f1\fs18 src/\par
+\pard\li720\sa120\f1\fs18 |-- App.tsx\par
+\pard\li720\sa120\f1\fs18 |-- main.tsx\par
+\pard\li720\sa120\f1\fs18 |-- assets/\par
+\pard\li720\sa120\f1\fs18 |-- components/\par
+\pard\li720\sa120\f1\fs18 |-- context/\par
+\pard\li720\sa120\f1\fs18 |-- css/\par
+\pard\li720\sa120\f1\fs18 |-- hooks/\par
+\pard\li720\sa120\f1\fs18 |-- layouts/\par
+\pard\li720\sa120\f1\fs18 |-- lib/\par
+\pard\li720\sa120\f1\fs18 |-- routes/\par
+\pard\li720\sa120\f1\fs18 |-- types/\par
+\pard\li720\sa120\f1\fs18 `-- views/\par
+\pard\sa120\par
+\pard\sa200\b\fs28 Penjelasan Folder src\b0\fs22\par
+\pard\sa120\par
+\pard\sa180\b\fs24 src/main.tsx\b0\fs22\par
+\pard\sa120 Entry point React. File ini melakukan render aplikasi ke DOM dan membungkus App dengan Suspense serta fallback Spinner.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 src/App.tsx\b0\fs22\par
+\pard\sa120 Root component aplikasi. Di sini provider global dipasang:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab ThemeProvider\par
+\pard\li720\fi-360\sa120 \bullet\tab ToastProvider\par
+\pard\li720\fi-360\sa120 \bullet\tab AuthProvider\par
+\pard\li720\fi-360\sa120 \bullet\tab RouterProvider\par
+\pard\sa120\par
+\pard\sa120 Artinya semua page di bawahnya otomatis mendapat akses tema, toast, autentikasi, dan router.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 src/routes/\b0\fs22\par
+\pard\sa120 Mengatur routing aplikasi.\par
+\pard\sa120\par
+\pard\sa120 File penting:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab Router.tsx: daftar semua route utama\par
+\pard\li720\fi-360\sa120 \bullet\tab ProtectedRoute.tsx: route yang hanya bisa diakses user login\par
+\pard\li720\fi-360\sa120 \bullet\tab PublicRoute.tsx: route yang hanya untuk guest, misalnya login dan register\par
+\pard\li720\fi-360\sa120 \bullet\tab PrivateRoute.tsx: helper route lain yang kemungkinan dipakai untuk kebutuhan akses tambahan\par
+\pard\sa120\par
+\pard\sa120 Pola route:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab route internal dashboard dibungkus ProtectedRoute\par
+\pard\li720\fi-360\sa120 \bullet\tab route auth dibungkus PublicRoute\par
+\pard\li720\fi-360\sa120 \bullet\tab route kiosk seperti /parkirwok/* dibuat publik\par
+\pard\sa120\par
+\pard\sa180\b\fs24 src/layouts/\b0\fs22\par
+\pard\sa120 Template layout halaman.\par
+\pard\sa120\par
+\pard\sa120 Folder penting:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab blank/: layout minimal untuk auth atau halaman tanpa sidebar\par
+\pard\li720\fi-360\sa120 \bullet\tab full/: layout utama dashboard yang punya header, sidebar, breadcrumb, logo, dan wrapper konten\par
+\pard\sa120\par
+\pard\sa180\b\fs24 src/views/\b0\fs22\par
+\pard\sa120 Berisi page-level component atau tampilan utama.\par
+\pard\sa120\par
+\pard\sa120 Subfolder penting:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab authentication/: halaman login, register, forgot password, error, maintenance\par
+\pard\li720\fi-360\sa120 \bullet\tab dashboards/: dashboard utama\par
+\pard\li720\fi-360\sa120 \bullet\tab pages/: halaman umum seperti profile, privacy policy, terms\par
+\pard\li720\fi-360\sa120 \bullet\tab sample-page/: halaman fitur parkir seperti zone, gate, fee, user, transaksi, audit log, kiosk setup, kiosk entry, kiosk exit\par
+\pard\li720\fi-360\sa120 \bullet\tab utilities/: halaman utilitas form dan table\par
+\pard\li720\fi-360\sa120 \bullet\tab spinner/: loading screen\par
+\pard\li720\fi-360\sa120 \bullet\tab icons/: halaman icon demo\par
+\pard\sa120\par
+\pard\sa120 Catatan:\par
+\pard\sa120 Meski folder-nya bernama sample-page, isinya dipakai untuk fitur aplikasi utama, bukan sekadar contoh.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 src/components/\b0\fs22\par
+\pard\sa120 Komponen reusable yang dipakai lintas halaman.\par
+\pard\sa120\par
+\pard\sa120 Subfolder penting:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab ui/: komponen UI dasar seperti button, dialog, input, table, badge, tooltip, select, calendar\par
+\pard\li720\fi-360\sa120 \bullet\tab shared/: komponen bersama level aplikasi seperti toast container dan modal bisnis\par
+\pard\li720\fi-360\sa120 \bullet\tab provider/: provider khusus komponen, misalnya theme provider\par
+\pard\li720\fi-360\sa120 \bullet\tab dashboards/: blok UI khusus dashboard\par
+\pard\li720\fi-360\sa120 \bullet\tab utilities/: komponen pendukung utilitas\par
+\pard\li720\fi-360\sa120 \bullet\tab apps/: komponen fitur per domain seperti tickets, notes, blog\par
+\pard\sa120\par
+\pard\sa180\b\fs24 src/context/\b0\fs22\par
+\pard\sa120 State global berbasis React Context.\par
+\pard\sa120\par
+\pard\sa120 File penting:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab AuthContext.tsx: menyimpan user login, token, permission, login, logout, dan loading session\par
+\pard\li720\fi-360\sa120 \bullet\tab folder context lain seperti notes-context, ticket-context, blog-context: state khusus modul tertentu\par
+\pard\sa120\par
+\pard\sa180\b\fs24 src/hooks/\b0\fs22\par
+\pard\sa120 Custom hook reusable untuk logic yang dipakai berulang.\par
+\pard\sa120\par
+\pard\sa120 File penting:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab usePermission.ts: cek permission user dari AuthContext\par
+\pard\li720\fi-360\sa120 \bullet\tab useQrScanner.ts: helper scanner QR\par
+\pard\li720\fi-360\sa120 \bullet\tab useExitFlow.ts: logic alur kiosk exit\par
+\pard\li720\fi-360\sa120 \bullet\tab useReportData.ts: pengambilan data report\par
+\pard\li720\fi-360\sa120 \bullet\tab useChartData.ts: pengolahan data chart\par
+\pard\li720\fi-360\sa120 \bullet\tab useCashierInbox.ts: state/data untuk kebutuhan cashier\par
+\pard\sa120\par
+\pard\sa200\b\fs28 Dokumentasi Hooks\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Folder src/hooks/ dipakai untuk menyimpan custom hook React, yaitu function yang membungkus state, effect, dan logic reusable. Tujuannya supaya:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab komponen page tetap lebih bersih\par
+\pard\li720\fi-360\sa120 \bullet\tab logic tidak ditulis berulang\par
+\pard\li720\fi-360\sa120 \bullet\tab flow bisnis yang kompleks bisa dipisah dari tampilan\par
+\pard\sa120\par
+\pard\sa120 Struktur hook yang ada di project ini:\par
+\pard\sa120\par
+\pard\li720\sa120\f1\fs18 src/hooks/\par
+\pard\li720\sa120\f1\fs18 |-- useCashierInbox.ts\par
+\pard\li720\sa120\f1\fs18 |-- useChartData.ts\par
+\pard\li720\sa120\f1\fs18 |-- useExitFlow.ts\par
+\pard\li720\sa120\f1\fs18 |-- usePermission.ts\par
+\pard\li720\sa120\f1\fs18 |-- useQrScanner.ts\par
+\pard\li720\sa120\f1\fs18 `-- useReportData.ts\par
+\pard\sa120\par
+\pard\sa180\b\fs24 usePermission.ts\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Fungsi utama:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab mengambil daftar permission dari AuthContext\par
+\pard\li720\fi-360\sa120 \bullet\tab menyediakan helper hasPermission()\par
+\pard\sa120\par
+\pard\sa120 Isi utamanya:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab membaca permissions dari useAuth()\par
+\pard\li720\fi-360\sa120 \bullet\tab mengecek apakah suatu node permission ada di array permission user\par
+\pard\sa120\par
+\pard\sa120 Data yang dikembalikan:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab permissions: daftar permission user saat ini\par
+\pard\li720\fi-360\sa120 \bullet\tab hasPermission(node): boolean untuk cek akses\par
+\pard\sa120\par
+\pard\sa120 Kapan dipakai:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab saat tombol, menu, atau aksi tertentu hanya boleh muncul untuk role tertentu\par
+\pard\sa120\par
+\pard\sa120 Contoh penggunaan:\par
+\pard\sa120\par
+\pard\li720\sa120\f1\fs18 const \{ hasPermission \} = usePermission();\par
+\pard\li720\sa120\f1\fs18 \par
+\pard\li720\sa120\f1\fs18 if (hasPermission('zone.manage')) \{\par
+\pard\li720\sa120\f1\fs18   // tampilkan tombol tambah/edit/hapus\par
+\pard\li720\sa120\f1\fs18 \}\par
+\pard\sa120\par
+\pard\sa180\b\fs24 useReportData.ts\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Fungsi utama:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab mengambil data report dari backend\par
+\pard\li720\fi-360\sa120 \bullet\tab menyimpan state loading dan error\par
+\pard\li720\fi-360\sa120 \bullet\tab menangani redirect saat unauthorized\par
+\pard\sa120\par
+\pard\sa120 Isi utamanya:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab memanggil fetchReport(params) dari src/lib/reportApi.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab memakai useEffect untuk load data saat parameter berubah\par
+\pard\li720\fi-360\sa120 \bullet\tab menyimpan hasil ke state lokal hook\par
+\pard\sa120\par
+\pard\sa120 Data yang dikembalikan:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab data: hasil report dari API\par
+\pard\li720\fi-360\sa120 \bullet\tab isLoading: status loading\par
+\pard\li720\fi-360\sa120 \bullet\tab error: error object kalau request gagal\par
+\pard\sa120\par
+\pard\sa120 Kapan dipakai:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab dashboard atau halaman laporan yang perlu ambil data report berdasarkan filter\par
+\pard\sa120\par
+\pard\sa120 Catatan:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab kalau error mengandung 401, hook akan mengarahkan user ke login\par
+\pard\sa120\par
+\pard\sa180\b\fs24 useChartData.ts\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Fungsi utama:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab mengambil data chart kendaraan\par
+\pard\li720\fi-360\sa120 \bullet\tab mengambil data chart pendapatan\par
+\pard\li720\fi-360\sa120 \bullet\tab menggabungkan dua request chart dalam satu hook\par
+\pard\sa120\par
+\pard\sa120 Isi utamanya:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab memanggil fetchKendaraanChart(params)\par
+\pard\li720\fi-360\sa120 \bullet\tab memanggil fetchPendapatanChart(params)\par
+\pard\li720\fi-360\sa120 \bullet\tab menjalankan keduanya secara paralel dengan Promise.all()\par
+\pard\sa120\par
+\pard\sa120 Data yang dikembalikan:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab kendaraanData: data chart kendaraan\par
+\pard\li720\fi-360\sa120 \bullet\tab pendapatanData: data chart pendapatan\par
+\pard\li720\fi-360\sa120 \bullet\tab isLoading: status loading\par
+\pard\li720\fi-360\sa120 \bullet\tab error: error object\par
+\pard\sa120\par
+\pard\sa120 Kapan dipakai:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab halaman dashboard yang menampilkan chart ringkasan operasional atau pendapatan\par
+\pard\sa120\par
+\pard\sa120 Catatan:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab dependency effect dibuat per field seperti params.range dan params.gate_id, jadi tidak hanya bergantung pada object utuh\par
+\pard\li720\fi-360\sa120 \bullet\tab jika request gagal dengan status 401, user diarahkan ke login\par
+\pard\sa120\par
+\pard\sa180\b\fs24 useQrScanner.ts\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Fungsi utama:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab mengaktifkan scanner QR dari kamera\par
+\pard\li720\fi-360\sa120 \bullet\tab mendeteksi kode QR transaksi\par
+\pard\li720\fi-360\sa120 \bullet\tab menghentikan scanner setelah QR valid ditemukan\par
+\pard\li720\fi-360\sa120 \bullet\tab mendukung input manual untuk simulasi atau fallback\par
+\pard\sa120\par
+\pard\sa120 Isi utamanya:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab memakai library html5-qrcode\par
+\pard\li720\fi-360\sa120 \bullet\tab membuat elemen scanner dengan scannerElementId\par
+\pard\li720\fi-360\sa120 \bullet\tab menyediakan startScanning() dan stopScanning()\par
+\pard\li720\fi-360\sa120 \bullet\tab memvalidasi hasil scan dengan helper dari src/lib/qrUtils.ts\par
+\pard\sa120\par
+\pard\sa120 Data dan function yang dikembalikan:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab scannerElementId: id elemen DOM untuk scanner\par
+\pard\li720\fi-360\sa120 \bullet\tab isReady: scanner sudah aktif atau belum\par
+\pard\li720\fi-360\sa120 \bullet\tab isLoading: status saat mulai scan\par
+\pard\li720\fi-360\sa120 \bullet\tab error: error scan\par
+\pard\li720\fi-360\sa120 \bullet\tab startScanning(): mulai kamera dan scan\par
+\pard\li720\fi-360\sa120 \bullet\tab stopScanning(): hentikan scan\par
+\pard\li720\fi-360\sa120 \bullet\tab lastScannedCode: hasil QR terakhir yang valid\par
+\pard\li720\fi-360\sa120 \bullet\tab manualQrInput(rawQrString): validasi QR dari input manual\par
+\pard\sa120\par
+\pard\sa120 Kapan dipakai:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab kiosk entry atau kiosk exit yang butuh scan QR dari kamera\par
+\pard\sa120\par
+\pard\sa120 Catatan:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab kalau format QR tidak valid, hook akan set error dan memanggil callback onError\par
+\pard\li720\fi-360\sa120 \bullet\tab hook juga cleanup scanner otomatis saat komponen unmount\par
+\pard\sa120\par
+\pard\sa180\b\fs24 useExitFlow.ts\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Fungsi utama:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab mengatur seluruh alur kiosk exit dari awal sampai selesai\par
+\pard\li720\fi-360\sa120 \bullet\tab menghubungkan proses scan QR, pencarian transaksi, pembayaran QRIS, dan pembayaran tunai via kasir\par
+\pard\sa120\par
+\pard\sa120 Ini hook dengan logic bisnis paling besar di folder hooks.\par
+\pard\sa120\par
+\pard\sa120 Isi proses utamanya:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 1. menerima QR code dari scanner atau input manual\par
+\pard\li720\fi-360\sa120 2. validasi format kode transaksi\par
+\pard\li720\fi-360\sa120 3. mencari transaksi dengan identifyTransactionByCode()\par
+\pard\li720\fi-360\sa120 4. bila perlu, mencatat proses keluar kendaraan dengan submitExitRecording()\par
+\pard\li720\fi-360\sa120 5. mengecek apakah transaksi sudah punya pembayaran aktif\par
+\pard\li720\fi-360\sa120 6. menampilkan pilihan pembayaran\par
+\pard\li720\fi-360\sa120 7. jika QRIS dipilih, membuat pembayaran QRIS dan polling status sampai selesai\par
+\pard\li720\fi-360\sa120 8. jika cash dipilih, menghubungi kasir dan menunggu konfirmasi via SSE\par
+\pard\li720\fi-360\sa120 9. saat pembayaran sukses, flow pindah ke state sukses lalu reset otomatis\par
+\pard\sa120\par
+\pard\sa120 State penting yang dikelola:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab currentState: posisi flow saat ini, misalnya idle, payment_selection, waiting_qris_payment, payment_success\par
+\pard\li720\fi-360\sa120 \bullet\tab context: data aktif seperti transaksi, payment, status kasir, countdown, dan error message\par
+\pard\li720\fi-360\sa120 \bullet\tab lastError: error terakhir yang lebih terstruktur\par
+\pard\sa120\par
+\pard\sa120 Function utama yang dikembalikan:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab submitQrCode(qrCode): memulai flow dari QR yang discan\par
+\pard\li720\fi-360\sa120 \bullet\tab initiatePayment(): membuat atau melanjutkan pembayaran QRIS\par
+\pard\li720\fi-360\sa120 \bullet\tab chooseCashPayment(): memilih alur bayar tunai lewat kasir\par
+\pard\li720\fi-360\sa120 \bullet\tab retryQris(): ulangi pembuatan QRIS\par
+\pard\li720\fi-360\sa120 \bullet\tab backToPaymentSelection(): kembali ke pilihan metode bayar\par
+\pard\li720\fi-360\sa120 \bullet\tab resetFlow(): reset seluruh state flow\par
+\pard\sa120\par
+\pard\sa120 Dependensi penting:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab src/lib/kioskExitApi.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab src/lib/gateApi.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab src/lib/paymentCashierApi.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab src/lib/kioskExitConstants.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab src/lib/qrUtils.ts\par
+\pard\sa120\par
+\pard\sa120 Kapan dipakai:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab halaman kiosk exit yang butuh state machine pembayaran dan komunikasi real-time\par
+\pard\sa120\par
+\pard\sa120 Catatan:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab hook ini mengelola polling, timer, timeout, SSE, dan reset state\par
+\pard\li720\fi-360\sa120 \bullet\tab semua cleanup timer dan event source dilakukan saat flow berubah atau komponen unmount\par
+\pard\sa120\par
+\pard\sa180\b\fs24 useCashierInbox.ts\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Fungsi utama:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab menangani inbox pembayaran cash di sisi kasir\par
+\pard\li720\fi-360\sa120 \bullet\tab menerima request pembayaran dari kiosk\par
+\pard\li720\fi-360\sa120 \bullet\tab membuka detail transaksi\par
+\pard\li720\fi-360\sa120 \bullet\tab submit pembayaran tunai atau cancel\par
+\pard\li720\fi-360\sa120 \bullet\tab menjaga koneksi real-time ke backend\par
+\pard\sa120\par
+\pard\sa120 Isi utamanya:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab mengambil token dari AuthContext\par
+\pard\li720\fi-360\sa120 \bullet\tab membuka koneksi SSE lewat listenAsCashier()\par
+\pard\li720\fi-360\sa120 \bullet\tab merge request masuk ke daftar pending\par
+\pard\li720\fi-360\sa120 \bullet\tab membuka detail transaksi dengan getCashierTransactionDetail()\par
+\pard\li720\fi-360\sa120 \bullet\tab submit cash payment lewat payCash()\par
+\pard\li720\fi-360\sa120 \bullet\tab memberi notifikasi selesai ke kiosk lewat notifyCashierDone()\par
+\pard\li720\fi-360\sa120 \bullet\tab jika SSE gagal, hook fallback ke polling berkala\par
+\pard\sa120\par
+\pard\sa120 State penting yang dikelola:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab connectionState: status koneksi cashier, misalnya idle, connecting, listening, fallback_polling\par
+\pard\li720\fi-360\sa120 \bullet\tab pendingRequests: daftar transaksi yang menunggu pembayaran cash\par
+\pard\li720\fi-360\sa120 \bullet\tab activeRequest: request yang sedang dibuka\par
+\pard\li720\fi-360\sa120 \bullet\tab activeTransaction: detail transaksi aktif\par
+\pard\li720\fi-360\sa120 \bullet\tab isDetailLoading: loading detail transaksi\par
+\pard\li720\fi-360\sa120 \bullet\tab isSubmitting: loading saat submit aksi\par
+\pard\li720\fi-360\sa120 \bullet\tab isLocked: mengunci form setelah pembayaran tertentu diproses\par
+\pard\li720\fi-360\sa120 \bullet\tab errorMessage: pesan error\par
+\pard\li720\fi-360\sa120 \bullet\tab cashTendered: input nominal uang dari kasir\par
+\pard\sa120\par
+\pard\sa120 Function utama yang dikembalikan:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab openRequest(transactionId): buka transaksi tertentu\par
+\pard\li720\fi-360\sa120 \bullet\tab closeRequest(): tutup panel/detail request\par
+\pard\li720\fi-360\sa120 \bullet\tab submitCashPayment(): submit pembayaran tunai\par
+\pard\li720\fi-360\sa120 \bullet\tab cancelCashPayment(): batalkan pembayaran\par
+\pard\li720\fi-360\sa120 \bullet\tab refreshPending(): refresh daftar pending manual\par
+\pard\li720\fi-360\sa120 \bullet\tab setCashTendered(value): update input nominal uang\par
+\pard\sa120\par
+\pard\sa120 Kapan dipakai:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab halaman atau modal kasir yang menerima pembayaran tunai dari kiosk\par
+\pard\sa120\par
+\pard\sa120 Catatan:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab hook ini bukan hanya fetch data, tapi juga menangani komunikasi real-time dan sinkronisasi state antara kasir dan kiosk\par
+\pard\sa120\par
+\pard\sa200\b\fs28 Ringkasan Peran Hook\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Kalau dijelaskan singkat:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab usePermission untuk kontrol akses\par
+\pard\li720\fi-360\sa120 \bullet\tab useReportData untuk laporan\par
+\pard\li720\fi-360\sa120 \bullet\tab useChartData untuk chart dashboard\par
+\pard\li720\fi-360\sa120 \bullet\tab useQrScanner untuk scan QR\par
+\pard\li720\fi-360\sa120 \bullet\tab useExitFlow untuk orkestrasi flow kiosk exit\par
+\pard\li720\fi-360\sa120 \bullet\tab useCashierInbox untuk flow pembayaran tunai di sisi kasir\par
+\pard\sa120\par
+\pard\sa180\b\fs24 src/lib/\b0\fs22\par
+\pard\sa120 Lapisan helper dan integrasi API.\par
+\pard\sa120\par
+\pard\sa120 File penting:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab apiClient.ts: instance axios global dengan base URL, header JSON, auth token, dan interceptor error\par
+\pard\li720\fi-360\sa120 \bullet\tab authService.ts: login, logout, get current user, init token\par
+\pard\li720\fi-360\sa120 \bullet\tab zoneApi.ts, gateApi.ts, feeApi.ts, userApi.ts, transactionApi.ts, auditLogApi.ts: wrapper request API per domain\par
+\pard\li720\fi-360\sa120 \bullet\tab kioskExitApi.ts dan kioskExit.ts: logic dan request terkait kiosk exit\par
+\pard\li720\fi-360\sa120 \bullet\tab pairingApi.ts, paymentCashierApi.ts, gateCashierApi.ts, reportApi.ts, chartApi.ts: API untuk modul spesifik\par
+\pard\li720\fi-360\sa120 \bullet\tab ToastContext.tsx: provider dan state notifikasi toast\par
+\pard\li720\fi-360\sa120 \bullet\tab formatCurrency.ts, utils.ts, cameraUtils.ts, qrUtils.ts: helper umum\par
+\pard\sa120\par
+\pard\sa120 Pola yang dipakai:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab page memanggil function dari folder lib\par
+\pard\li720\fi-360\sa120 \bullet\tab function di lib memanggil apiClient\par
+\pard\li720\fi-360\sa120 \bullet\tab response dibentuk dengan type dari folder types\par
+\pard\sa120\par
+\pard\sa180\b\fs24 src/types/\b0\fs22\par
+\pard\sa120 Definisi type TypeScript untuk data bisnis.\par
+\pard\sa120\par
+\pard\sa120 Contoh:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab auth.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab zone.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab gate.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab fee.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab user.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab transaction.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab auditLog.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab kiosk-exit.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab report.ts\par
+\pard\sa120\par
+\pard\sa120 Folder ini penting untuk menjaga kontrak data antara frontend dan backend tetap konsisten.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 src/assets/\b0\fs22\par
+\pard\sa120 Image, logo, SVG, foto profile, gambar dashboard, dan aset visual lain.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 src/css/\b0\fs22\par
+\pard\sa120 CSS global dan styling per layout/page.\par
+\pard\sa120\par
+\pard\sa120 Subfolder penting:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab globals.css: style global utama\par
+\pard\li720\fi-360\sa120 \bullet\tab app.css: style aplikasi\par
+\pard\li720\fi-360\sa120 \bullet\tab layouts/: style khusus layout\par
+\pard\li720\fi-360\sa120 \bullet\tab pages/: style khusus halaman\par
+\pard\li720\fi-360\sa120 \bullet\tab override/: style override tambahan\par
+\pard\sa120\par
+\pard\sa200\b\fs28 Alur Kode Utama\b0\fs22\par
+\pard\sa120\par
+\pard\sa180\b\fs24 1. Entry aplikasi\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Alur awal aplikasi:\par
+\pard\sa120\par
+\pard\sa120 index.html -> src/main.tsx -> src/App.tsx -> src/routes/Router.tsx\par
+\pard\sa120\par
+\pard\sa120 Artinya:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab HTML menyiapkan elemen root\par
+\pard\li720\fi-360\sa120 \bullet\tab main.tsx me-render React app\par
+\pard\li720\fi-360\sa120 \bullet\tab App.tsx memasang provider global\par
+\pard\li720\fi-360\sa120 \bullet\tab Router.tsx menentukan halaman mana yang ditampilkan\par
+\pard\sa120\par
+\pard\sa180\b\fs24 2. Alur autentikasi\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Alur auth di project ini:\par
+\pard\sa120\par
+\pard\sa120 Login page -> authService.login() -> simpan token -> AuthContext update user -> ProtectedRoute mengizinkan akses\par
+\pard\sa120\par
+\pard\sa120 Penjelasan:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab user login dari halaman auth\par
+\pard\li720\fi-360\sa120 \bullet\tab request dikirim lewat src/lib/authService.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab token disimpan ke localStorage atau sessionStorage\par
+\pard\li720\fi-360\sa120 \bullet\tab AuthContext.tsx menyimpan user, token, dan permission\par
+\pard\li720\fi-360\sa120 \bullet\tab ProtectedRoute.tsx cek apakah user sudah login\par
+\pard\sa120\par
+\pard\sa180\b\fs24 3. Alur data halaman fitur\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Contoh sederhana dari halaman ZonePage:\par
+\pard\sa120\par
+\pard\sa120 ZonePage.tsx -> zoneApi.ts -> apiClient.ts -> backend API\par
+\pard\sa120\par
+\pard\sa120 Penjelasan:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab halaman memanggil getZones, createZone, updateZone, deleteZone\par
+\pard\li720\fi-360\sa120 \bullet\tab semua request memakai apiClient\par
+\pard\li720\fi-360\sa120 \bullet\tab type response memakai src/types/zone.ts\par
+\pard\li720\fi-360\sa120 \bullet\tab akses tombol create/edit/delete dibatasi usePermission()\par
+\pard\sa120\par
+\pard\sa200\b\fs28 Contoh Pembagian Tanggung Jawab File\b0\fs22\par
+\pard\sa120\par
+\pard\sa180\b\fs24 UI / halaman\b0\fs22\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab src/views/sample-page/ZonePage.tsx\par
+\pard\sa120 Menampilkan tabel zona, form modal, delete confirmation, pagination, dan search.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 Logic permission\b0\fs22\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab src/hooks/usePermission.ts\par
+\pard\sa120 Menyediakan helper hasPermission() berdasarkan permission dari AuthContext.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 State auth global\b0\fs22\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab src/context/AuthContext.tsx\par
+\pard\sa120 Menjaga session user, token, daftar permission, login, logout, dan status loading.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 Service auth\b0\fs22\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab src/lib/authService.ts\par
+\pard\sa120 Menangani login, logout, cek user login, dan inisialisasi token saat app dibuka ulang.\par
+\pard\sa120\par
+\pard\sa180\b\fs24 HTTP client global\b0\fs22\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab src/lib/apiClient.ts\par
+\pard\sa120 Satu pintu untuk seluruh request API agar base URL, header, token, dan error handling konsisten.\par
+\pard\sa120\par
+\pard\sa200\b\fs28 Pola Arsitektur yang Dipakai\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Secara sederhana, project ini memakai pola seperti berikut:\par
+\pard\sa120\par
+\pard\li720\sa120\f1\fs18 Views/Pages\par
+\pard\li720\sa120\f1\fs18   -> Hooks / Context\par
+\pard\li720\sa120\f1\fs18   -> Lib / API Service\par
+\pard\li720\sa120\f1\fs18   -> API Client\par
+\pard\li720\sa120\f1\fs18   -> Backend\par
+\pard\sa120\par
+\pard\sa120 Keuntungan pola ini:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab UI dan logic request terpisah\par
+\pard\li720\fi-360\sa120 \bullet\tab lebih mudah testing dan maintenance\par
+\pard\li720\fi-360\sa120 \bullet\tab tiap domain punya file API dan type masing-masing\par
+\pard\li720\fi-360\sa120 \bullet\tab permission dan auth terpusat\par
+\pard\sa120\par
+\pard\sa200\b\fs28 Folder yang Paling Sering Dikerjakan\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Kalau ada perubahan fitur, biasanya area yang disentuh adalah:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab src/views/sample-page/ untuk halaman fitur\par
+\pard\li720\fi-360\sa120 \bullet\tab src/lib/ untuk request API\par
+\pard\li720\fi-360\sa120 \bullet\tab src/types/ untuk update kontrak data\par
+\pard\li720\fi-360\sa120 \bullet\tab src/hooks/ bila ada logic reusable\par
+\pard\li720\fi-360\sa120 \bullet\tab src/components/ui/ atau src/components/shared/ untuk kebutuhan komponen\par
+\pard\li720\fi-360\sa120 \bullet\tab src/routes/Router.tsx jika menambah halaman baru\par
+\pard\sa120\par
+\pard\sa200\b\fs28 Catatan Penting\b0\fs22\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab Folder dist/ tidak diedit manual karena itu hasil build.\par
+\pard\li720\fi-360\sa120 \bullet\tab Folder node_modules/ juga tidak diedit manual karena berisi dependency.\par
+\pard\li720\fi-360\sa120 \bullet\tab README.md masih template lama, jadi lebih aman pakai dokumen ini untuk menjelaskan struktur project saat ini.\par
+\pard\li720\fi-360\sa120 \bullet\tab Nama beberapa folder seperti sample-page masih terdengar generik, tapi dari isi kodenya folder itu sudah dipakai sebagai halaman fitur utama.\par
+\pard\sa120\par
+\pard\sa200\b\fs28 Kesimpulan\b0\fs22\par
+\pard\sa120\par
+\pard\sa120 Struktur project ini sudah cukup jelas dan modular:\par
+\pard\sa120\par
+\pard\li720\fi-360\sa120 \bullet\tab views untuk halaman\par
+\pard\li720\fi-360\sa120 \bullet\tab components untuk komponen reusable\par
+\pard\li720\fi-360\sa120 \bullet\tab lib untuk komunikasi API dan helper\par
+\pard\li720\fi-360\sa120 \bullet\tab context untuk state global\par
+\pard\li720\fi-360\sa120 \bullet\tab hooks untuk logic reusable\par
+\pard\li720\fi-360\sa120 \bullet\tab types untuk kontrak data\par
+\pard\li720\fi-360\sa120 \bullet\tab routes untuk navigasi dan proteksi akses\par
+\pard\sa120\par
+\pard\sa120 Kalau mau menjelaskan project ini secara singkat, kalimat yang paling pas:\par
+\pard\sa120\par
+\pard\li720\i\sa120 Ini adalah frontend sistem parkir berbasis React TypeScript, dengan arsitektur yang memisahkan halaman, komponen reusable, state global, custom hook, dan service API agar fitur seperti auth, dashboard, master data parkir, dan kiosk flow lebih mudah dikembangkan.\i0\par
+}

@@ -1,0 +1,24 @@
+<svg width="220" height="36" viewBox="0 0 220 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="parkirwokWordmarkGradientDark" x1="3" y1="3" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6" />
+      <stop offset="1" stop-color="#14B8A6" />
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="30" height="30" rx="8.5" fill="url(#parkirwokWordmarkGradientDark)" />
+  <path
+    d="M13.75 10.5H19.2C22.08 10.5 24 12.36 24 15.02C24 17.68 22.08 19.54 19.2 19.54H16.1V25.5H13.75V10.5ZM16.1 12.7V17.33H18.9C20.62 17.33 21.62 16.49 21.62 15.02C21.62 13.54 20.62 12.7 18.9 12.7H16.1Z"
+    fill="white"
+  />
+  <text
+    x="44"
+    y="24"
+    fill="#0F172A"
+    font-size="21"
+    font-family="Plus Jakarta Sans, Arial, sans-serif"
+    font-weight="700"
+    letter-spacing="0.2"
+  >
+    parkirwok
+  </text>
+</svg>

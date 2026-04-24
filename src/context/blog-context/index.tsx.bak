@@ -1,0 +1,2 @@
+// This context is deprecated - the associated api and components have been removed
+export const BlogContext = null;
